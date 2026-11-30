@@ -76,7 +76,7 @@ jobs:
           python-version: ${{ inputs.python-version }}
 
       - name: Run type checker
-        run: uvx ty check
+        run: uv run ty check
 
   test:
     if: ${{ !inputs.disable-test }}
