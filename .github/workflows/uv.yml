@@ -50,13 +50,10 @@ jobs:
           persist-credentials: false
           submodules: ${{ inputs.recursive-clone }}
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.0
-        with:
-          python-version: ${{ inputs.python-version }}
-
       - name: Run linter
-        run: uvx ruff check --diff
+        uses: astral-sh/ruff-action@v4.1.0
+        with:
+          args: "check --diff"
 
   type-check:
     if: ${{ !inputs.disable-type-check }}
@@ -79,7 +76,7 @@ jobs:
           python-version: ${{ inputs.python-version }}
 
       - name: Run type checker
-        run: uv run pyright
+        run: uvx ty check
 
   test:
     if: ${{ !inputs.disable-test }}
